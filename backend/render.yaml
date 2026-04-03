@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: mahi-motors-api
+    env: node
+    region: singapore
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false          # Set manually in Render dashboard
+      - key: JWT_SECRET
+        generateValue: true  # Auto-generated
+      - key: CLIENT_URL
+        sync: false          # Your Vercel frontend URL
+      - key: ANTHROPIC_API_KEY
+        sync: false          # Your Claude API key
